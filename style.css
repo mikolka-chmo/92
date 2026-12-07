@@ -1,0 +1,143 @@
+
+
+
+:root {
+  --card-width: 375px;
+  --card-width-desktop: 880px;
+  --padding: 24px;
+  --radius: 40px;
+  --btn: #0071e3;
+  --btn-hover: #005bb8;
+  --panel: #2b2d33;
+  --text: #fff;
+  --muted: #c9cbd1;
+  --bg: #1e1e1e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+/* ---------- Mobile (за замовчуванням) ---------- */
+.card {
+  width: 100%;
+  max-width: var(--card-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
+}
+
+.card__media {
+  position: relative;
+  min-height: 300px;
+  padding: var(--padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  left: var(--padding);
+  width: 22px;
+  height: auto;
+}
+
+.menu {
+  position: absolute;
+  top: 20px;
+  right: var(--padding);
+  display: grid;
+  grid-template-columns: repeat(2, 14px);
+  gap: 6px;
+}
+.menu span { width: 14px; height: 14px; border-radius: 50%; background: #d9d9d9; }
+
+.product-img { width: 78%; max-width: 280px; height: auto; margin-top: 28px; }
+
+.dots { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; }
+.dots span { width: 16px; height: 6px; border-radius: 3px; background: #d9d9d9; }
+.dots .is-active { width: 24px; background: #0a3cff; }
+
+.card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: -8px;
+  padding: var(--padding);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+h1 { font-size: 32px; font-weight: 700; line-height: 1.15; }
+.subtitle { margin-top: 4px; font-size: 12px; font-weight: 700; }
+.desc { margin: 12px 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+.fav {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #6b6d73;
+  cursor: pointer;
+  transition: color .2s, transform .2s;
+}
+.fav__icon { display: block; font-size: 30px; line-height: 1; }
+.fav:hover { transform: scale(1.1); }
+.fav[aria-pressed="true"] { color: #ff4d5e; }
+
+.buy { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 14px; font-weight: 700; }
+
+.btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: #fff;
+  font: 500 13px "Montserrat", sans-serif;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn:hover { background: var(--btn-hover); }
+
+.btn:focus-visible,
+.fav:focus-visible { outline: 3px solid #7ab8ff; outline-offset: 3px; }
+
+/* ---------- Desktop (від 768px) ---------- */
+@media (min-width: 768px) {
+  .card {
+    max-width: var(--card-width-desktop);
+    min-height: 460px;
+    flex-direction: row;
+  }
+  .card__media { flex: 1 1 50%; justify-content: center; }
+  .product-img { width: 85%; margin-top: 0; }
+  .dots { position: absolute; bottom: var(--padding); padding: 0; }
+
+  .card__info {
+    flex: 1 1 50%;
+    justify-content: center;
+    gap: 24px;
+    margin: 0;
+    padding: 48px;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  h1 { font-size: 44px; }
+  .subtitle { font-size: 14px; }
+  .desc { margin: 8px 0 16px; font-size: 15px; }
+  .price { font-size: 22px; }
+  .btn { padding: 14px 32px; font-size: 15px; }
+}

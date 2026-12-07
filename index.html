@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirPods Pro — Product Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <article class="card">
+    <div class="card__media">
+      <img class="logo" src="apple.png" alt="Apple">
+
+      <div class="menu" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <img class="product-img" src="airpods.png" alt="Навушники AirPods Pro">
+
+      <div class="dots" aria-hidden="true">
+        <span class="is-active"></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="card__info">
+      <div>
+        <div class="title-row">
+          <div>
+            <h1>Airpods Pro</h1>
+            <p class="subtitle">Wireless Noise Cancelling Earphones</p>
+          </div>
+          <button class="fav" type="button" aria-pressed="false" aria-label="Додати в обране">
+            <span class="fav__icon" aria-hidden="true">&#9829;&#xFE0E;</span>
+          </button>
+        </div>
+        <p class="desc">
+          Airpods Pro have been designed to deliver active noise cancellation for immersive sounds.
+          Transparency mode so you can hear your surroundings.
+        </p>
+      </div>
+
+      <div class="buy">
+        <span class="price">$ 250</span>
+        <button class="btn" type="button">Add to cart</button>
+      </div>
+    </div>
+  </article>
+
+  <script src="script.js"></script>
+</body>
+</html>
